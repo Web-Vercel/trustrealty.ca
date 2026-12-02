@@ -19,27 +19,31 @@ export default function ListingDetail() {
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [slug]);
   if (!entry) return <NotFound />;
   const listing = localizeListing(entry, lang);
+  const showFullImage = listing.image && listing.showFullImage;
 
   return <div className="text-[#293138]">
     <ListingMetadata listing={listing} />
     <section className="relative isolate overflow-hidden bg-[#102B40] text-white">
-      {listing.image && <>
+      {listing.image && !showFullImage && <>
         <img src={listing.image} alt={listing.imageAltText} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102B40]/95 via-[#102B40]/80 to-[#102B40]/50" />
       </>}
-      <div className="wrap flex min-h-[28rem] flex-col items-start justify-center py-10 sm:min-h-[34rem] sm:py-16">
-        <Link to="/listings" className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-white hover:underline"><ArrowLeft aria-hidden="true" size={16} /> {t("Current Listings")}</Link>
-        {listing.status === "Draft" && <span className="mb-4 rounded bg-white/15 px-2.5 py-1 text-xs font-semibold">{t("Draft preview")}</span>}
-        <p className="text-xs font-bold uppercase tracking-[.18em] text-[#EDD7AF]">{listing.heroLabel ?? listing.categories.map(t).join(" / ")}</p>
-        <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight sm:text-6xl">{listing.title}</h1>
-        <p className="mt-5 flex items-center gap-2 text-slate-100"><MapPin aria-hidden="true" size={18} />{listing.location}</p>
-        <p className="mt-2 text-sm text-slate-200">{t("Listing Reference")} · {listing.id}</p>
-        <p className="mt-4 text-xl font-bold text-[#EDD7AF]">{listing.price}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href="#listing-enquiry" className="btn bg-[#EDD7AF] text-[#102B40] hover:bg-[#F7E8CE]">{t(listing.confidentiality ? "Request Confidential Information" : "Request Information")}</a>
-          <a href="#listing-representative" className="btn border border-white bg-[#102B40]/60 text-white hover:bg-[#102B40]">{t("Contact Listing Representative")}</a>
+      <div className={showFullImage ? "wrap grid items-center gap-6 py-10 lg:grid-cols-2 lg:gap-10 lg:py-12" : "wrap"}>
+        <div className={showFullImage ? "min-w-0" : "min-h-[28rem] py-10 sm:min-h-[34rem] sm:py-16 flex flex-col items-start justify-center"}>
+          <Link to="/listings" className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-white hover:underline"><ArrowLeft aria-hidden="true" size={16} /> {t("Current Listings")}</Link>
+          {listing.status === "Draft" && <span className="mb-4 rounded bg-white/15 px-2.5 py-1 text-xs font-semibold">{t("Draft preview")}</span>}
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-[#EDD7AF]">{listing.heroLabel ?? listing.categories.map(t).join(" / ")}</p>
+          <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight sm:text-6xl">{listing.title}</h1>
+          <p className="mt-5 flex items-center gap-2 text-slate-100"><MapPin aria-hidden="true" size={18} />{listing.location}</p>
+          <p className="mt-2 text-sm text-slate-200">{t("Listing Reference")} · {listing.id}</p>
+          <p className="mt-4 text-xl font-bold text-[#EDD7AF]">{listing.price}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#listing-enquiry" className="btn bg-[#EDD7AF] text-[#102B40] hover:bg-[#F7E8CE]">{t(listing.confidentiality ? "Request Confidential Information" : "Request Information")}</a>
+            <a href="#listing-representative" className="btn border border-white bg-[#102B40]/60 text-white hover:bg-[#102B40]">{t("Contact Listing Representative")}</a>
+          </div>
+          {listing.imageCaption && <p className="mt-6 text-xs text-slate-100">{listing.imageCaption}{listing.imageSource && <> · <a className="underline underline-offset-2" href={listing.imageSource}>{listing.imageCredit}</a></>}</p>}
         </div>
-        {listing.imageCaption && <p className="mt-6 text-xs text-slate-100">{listing.imageCaption}{listing.imageSource && <> · <a className="underline underline-offset-2" href={listing.imageSource}>{listing.imageCredit}</a></>}</p>}
+        {showFullImage && <img src={listing.image} alt={listing.imageAltText} fetchPriority="high" className="block h-auto w-full rounded-xl" />}
       </div>
     </section>
     {listing.summary && <section aria-label={t("Opportunity Summary")} className="bg-[#F3F4F5] py-5 sm:py-7">

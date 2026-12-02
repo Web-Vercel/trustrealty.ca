@@ -9,8 +9,9 @@ export const publishedListings = [{
   published: true,
   confidentiality: "Confidential Opportunity",
   shortDescription: "A confidential opportunity to acquire an established aggregate quarry asset in Interior British Columbia, serving the construction materials and infrastructure sectors.",
-  image: "/assets/aggregate-quarry-bc-02.webp",
-  imageAltText: "Aggregate processing yard with conveyors and gravel stockpiles",
+  image: "/assets/aggregate-quarry-bc-aerial.webp",
+  showFullImage: true,
+  imageAltText: "Aerial view of the quarry with the headline BC Rock Quarry and the tagline Quality Products & Reliable Service.",
   seo: {
     title: "Confidential Aggregate Quarry Acquisition Opportunity | Trust Realty",
     description: "Explore a confidential aggregate quarry acquisition opportunity in Interior British Columbia. Further information is available to qualified prospective purchasers.",

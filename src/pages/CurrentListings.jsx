@@ -41,7 +41,7 @@ export default function CurrentListings() {
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((entry) => localizeListing(entry, lang)).map((listing) => <article key={listing.id} className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             {listing.image && <figure className="relative">
-              <img src={listing.image} alt={listing.imageAltText} className="aspect-video w-full object-cover" />
+              <img src={listing.image} alt={listing.imageAltText} className={listing.showFullImage ? "block h-auto w-full" : "aspect-video w-full object-cover"} />
               {listing.imageCaption && <figcaption className="absolute bottom-2 right-2 rounded bg-[#102B40]/95 px-2 py-1 text-[11px] text-white">{listing.imageCaption}</figcaption>}
             </figure>}
             <div className="flex flex-1 flex-col p-5 sm:p-6">
