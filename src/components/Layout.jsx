@@ -7,7 +7,7 @@ import { useLanguage } from "../App";
 import { pageContent } from "../data/pageContent";
 import { contact, copy, languages } from "../data/siteContent";
 export default function Layout() {
-  const [open,setOpen]=useState(false); const {lang,setLang}=useLanguage(); const t=copy[lang]; const labels=pageContent[lang]; const links=[["/",t.nav[0]],["/services",t.nav[1]],["/about",t.nav[3]],["/contact",t.nav[5]]];
+  const [open,setOpen]=useState(false); const {lang,setLang}=useLanguage(); const t=copy[lang]; const labels=pageContent[lang]; const links=[["/",t.nav[0]],["/services",t.nav[1]],["/about",t.nav[3]],["/listings",t.currentListings],["/contact",t.nav[5]]];
   return <div className="min-h-screen"><header className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur"><div className="wrap flex h-20 items-center justify-between">
     <Link to="/" className="flex items-end gap-3"><span className="font-display text-2xl font-bold text-ink">Kenny Lu</span><span className="mb-1 text-[10px] font-bold leading-tight text-brand">RE/MAX<br/><i className="not-italic text-slate-500">CITY REALTY</i></span></Link>
     <nav className="hidden items-center gap-1 lg:flex">{links.map(([to,label])=><NavLink key={to} to={to} className={({isActive})=>`rounded-lg px-3 py-2 text-sm font-semibold ${isActive?"bg-red-50 text-brand":"text-slate-600 hover:text-ink"}`}>{label}</NavLink>)}<PortalNavigation/><a href={contact.phoneHref} className="ml-2 flex items-center gap-2 text-sm font-semibold"><Phone size={16}/>{contact.phoneDisplay}</a></nav>
