@@ -82,9 +82,7 @@ const quarry = {
     price: "价格请洽询",
     confidentiality: "保密项目",
     shortDescription: "位于不列颠哥伦比亚省内陆地区的保密收购机会，标的为一家已有运营基础的骨料采石场，面向建材及基础设施行业。",
-    imageAltText: "阶梯式骨料采石场示意照片",
-    imageCaption: "采石场示意照片",
-    imageCredit: "Christian Holzner · 公有领域",
+    imageAltText: "设有输送带和碎石堆的骨料加工场",
     seo: {
       title: "保密骨料采石场收购机会 | Trust Realty",
       description: "了解不列颠哥伦比亚省内陆地区的保密骨料采石场收购机会。符合资格的潜在买家可索取更多资料。",
@@ -120,9 +118,7 @@ const quarry = {
     price: "價格請洽詢",
     confidentiality: "保密項目",
     shortDescription: "位於卑詩省內陸地區的保密收購機會，標的為一家具備營運基礎的骨料採石場，面向建材及基礎設施業界。",
-    imageAltText: "階梯式骨料採石場示意照片",
-    imageCaption: "採石場示意照片",
-    imageCredit: "Christian Holzner · 公有領域",
+    imageAltText: "設有輸送帶和碎石堆的骨料加工場",
     seo: {
       title: "保密骨料採石場收購機會 | Trust Realty",
       description: "了解卑詩省內陸地區的保密骨料採石場收購機會。符合資格的潛在買家可索取更多資料。",
