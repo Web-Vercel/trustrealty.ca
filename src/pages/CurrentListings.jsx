@@ -62,10 +62,6 @@ export default function CurrentListings() {
           </article>)}
         </div>
         {filtered.length === 0 && <p className="rounded-xl border border-slate-200 bg-white p-6 text-slate-700">{t("There are currently no listings in this category.")}</p>}
-        {(category === categories[0] || category === "Residential") &&
-          <Link className="mt-8 inline-flex items-center gap-2 font-semibold text-[#102B40] underline underline-offset-4" to="/residential">
-            {t("Browse selected residential projects")} <ArrowRight aria-hidden="true" size={16} />
-          </Link>}
       </div>
     </section>
   </>;
