@@ -1,20 +1,7 @@
 {
   "routes": [
-    {
-      "src": "/assets/aggregate-quarry-bc-processing-yard\\.webp",
-      "status": 404
-    },
-    {
-      "src": "/(listings(?:/[^/]+)?)/?",
-      "dest": "/$1.html",
-      "check": true
-    },
-    {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
-    }
+    { "src": "/(listings(?:/[^/]+)?)/?", "dest": "/$1.html", "check": true },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
