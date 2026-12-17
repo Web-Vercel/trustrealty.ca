@@ -6,7 +6,7 @@ export const publishedListings = [{
   location: "Interior British Columbia, Canada",
   price: "Price Upon Request",
   status: "Active",
-  published: true,
+  published: false,
   confidentiality: "Confidential Opportunity",
   shortDescription: "A confidential opportunity to acquire an established aggregate quarry asset in Interior British Columbia, serving the construction materials and infrastructure sectors.",
   image: "/assets/aggregate-quarry-bc-processing-yard.webp",
